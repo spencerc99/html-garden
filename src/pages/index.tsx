@@ -14,15 +14,9 @@ import dynamic from "next/dynamic";
 import Guide from "./guide";
 import Link from "next/link";
 import { Marquee } from "../components/Marquee";
-import {
-  ActiveVisitorCount,
-  ClickCount,
-} from "../components/ActiveVisitorCount";
-import type { PlayProvider as PlayProviderType } from "@playhtml/react";
-const PlayProvider = dynamic(
-  () => import("@playhtml/react").then((c) => c.PlayProvider),
-  { ssr: false }
-) as typeof PlayProviderType;
+const GardenStats = dynamic(() => import("../components/ActiveVisitorCount"), {
+  ssr: false,
+});
 
 const Garden = dynamic(() => import("../components/Garden"), { ssr: false });
 
@@ -153,12 +147,7 @@ export default function Home() {
         ]}
         separator={" 🌑 "}
       ></Marquee>
-      <PlayProvider>
-        <div id="stats">
-          <ClickCount />
-          <ActiveVisitorCount />
-        </div>
-      </PlayProvider>
+      <GardenStats />
       <hgroup>
         <h1>html garden</h1>
         <p>
